@@ -1,0 +1,60 @@
+﻿
+
+@model List<CrudLearn.Models.Class1>
+
+
+@*@using (Html.BeginForm("Search" , "Home",FormMethod.Get))
+            {
+           
+    @Html.TextBox("Id")
+    <input type="submit" class="btn btn-success" value="Search">
+
+            }*@
+
+
+    <table class="table table-bordered table-hover table-responsive">
+
+      
+
+        <tr>
+            <th>ID</th>
+            <th>CLASS</th>
+            <th>EMAIL</th>
+            <th>SALARY</th>
+            <th>ADDRESS</th>
+            <th>MARKS</th>
+            <th>UPDATE</th>
+            <th>DELETE</th>
+
+
+
+        </tr>
+
+
+        @foreach (var item in Model)
+        {
+
+
+            <tr>
+                <td>@item.ID</td>
+                <td>@item.CLASS</td>
+                <td>@item.EMAIL</td>
+                <td>@item.SALARY</td>
+                <td>@item.ADDRESS</td>
+                <td>@item.MARKS</td>      @*JAB KABHI YAHA EXCEPTION DE TO DATABASE ME JA KAR NULL VALUES KO REMOVEKAR DENA*@
+                <td>
+                    <a href="@item.ImageUrl" target="_blank">
+                        <img src="@Url.Content(item.ImageUrl)" alt="Employee Image" style="width: 50px; height: auto;" />
+                    </a>
+                </td>
+                <td><a href="@Url.Action("Edit", "Home", new { @item.ID })" class="btn btn-warning">EDIT</a></td>
+                <td><a href=" @Url.Action("Delete", "Home", new { @item.ID })" class="btn btn-danger">DELETE</a></td>
+          
+
+
+
+            </tr>
+
+        }
+
+    </table>

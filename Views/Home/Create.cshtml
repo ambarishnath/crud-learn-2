@@ -1,0 +1,115 @@
+﻿@*@model CrudLearn.Models.Class1
+
+    <style>
+        .danger {
+            color: #ff0000;
+        }
+    </style>
+
+    @using (Html.BeginForm("Create", "Home", FormMethod.Post , new { enctype = "multipart/form-data" }))
+    {
+        @Html.HiddenFor(a => a.ID)
+
+
+        <div class="form-group">
+            <label>CLASS</label>
+            @Html.TextBoxFor(a => a.CLASS, new { @class = "form-control" })
+            @Html.ValidationMessageFor(a => a.CLASS, "", new { @Class = "danger" })
+
+        </div>
+        <div class="form-group">
+            <label>EMAIL</label>
+            @Html.TextBoxFor(a => a.EMAIL, new { @class = "form-control" })
+            @Html.ValidationMessageFor(a => a.EMAIL, "", new { @class = "danger" })
+
+        </div>
+        <div class="form-group">
+            <label>SALARY</label>
+            @Html.TextBoxFor(a => a.SALARY, new { @class = "form-control" })
+            @Html.ValidationMessageFor(a => a.SALARY, "", new { @class = "danger" })
+        </div>
+        <div class="form-group">
+            <label>ADDRESS</label>
+            @Html.TextBoxFor(a => a.ADDRESS, new { @class = "form-control" })
+            @Html.ValidationMessageFor(a => a.ADDRESS, "", new { @class = "danger" })
+
+        </div>
+        <div class="form-group">
+            <label>MARKS</label>
+            @Html.TextBoxFor(a => a.MARKS, new { @class = "form-control" })
+            @Html.ValidationMessageFor(a => a.MARKS, "", new { @class = "danger" })
+
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(a => a.ImageUrl)
+            @Html.TextBoxFor(a => a.ImageUrl, new { @class = "form-control" })
+            @Html.ValidationMessageFor(a => a.ImageUrl , "", new { @class = "danger" })
+        </div>
+
+        <br />
+
+        <button type="submit" class="btn btn-success">SAVE</button>
+        <button type="reset" class="btn btn-warning">RESET</button>
+
+
+    }*@
+
+@model CrudLearn.Models.Class1
+
+<style>
+    .danger {
+        color: #ff0000;
+    }
+</style>
+
+@using (Html.BeginForm("Create", "Home", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.HiddenFor(a => a.ID)
+
+    <div class="form-group">
+        <label>CLASS</label>
+        @Html.TextBoxFor(a => a.CLASS, new { @class = "form-control" })
+        @Html.ValidationMessageFor(a => a.CLASS, "", new { @class = "danger" })
+    </div>
+
+    <div class="form-group">
+        <label>EMAIL</label>
+        @Html.TextBoxFor(a => a.EMAIL, new { @class = "form-control" })
+        @Html.ValidationMessageFor(a => a.EMAIL, "", new { @class = "danger" })
+    </div>
+
+    <div class="form-group">
+        <label>SALARY</label>
+        @Html.TextBoxFor(a => a.SALARY, new { @class = "form-control" })
+        @Html.ValidationMessageFor(a => a.SALARY, "", new { @class = "danger" })
+    </div>
+
+    <div class="form-group">
+        <label>ADDRESS</label>
+        @Html.TextBoxFor(a => a.ADDRESS, new { @class = "form-control" })
+        @Html.ValidationMessageFor(a => a.ADDRESS, "", new { @class = "danger" })
+    </div>
+
+    <div class="form-group">
+        <label>MARKS</label>
+        @Html.TextBoxFor(a => a.MARKS, new { @class = "form-control" })
+        @Html.ValidationMessageFor(a => a.MARKS, "", new { @class = "danger" })
+    </div>
+
+    <div class="form-group">
+        <label>IMAGE URL</label>
+        @Html.TextBoxFor(a => a.ImageUrl, new { @class = "form-control", placeholder = "Leave Karo If Uploading" })
+        @Html.ValidationMessageFor(a => a.ImageUrl, "", new { @class = "danger" })
+    </div>
+
+    <div class="form-group">
+        <label>UPLOAD IMAGE</label>
+        <input type="file" name="imageFile" class="form-control" />
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">SAVE</button>
+    <button type="reset" class="btn btn-warning">RESET</button>
+}

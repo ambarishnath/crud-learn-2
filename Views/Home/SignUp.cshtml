@@ -1,0 +1,41 @@
+﻿
+@model CrudLearn.Models.LoginModel
+
+@{
+    ViewBag.Title = "SignUp";
+}
+
+<h2>SignUp</h2>
+
+<style>
+    .xxx {
+        color: #ff0000;
+    }
+</style>
+
+@using (Html.BeginForm("SignUp", "Home", FormMethod.Post))
+{
+    @Html.HiddenFor(a=>a.id)
+<div class="form-group">
+    <label>NAME</label>
+    @Html.TextBoxFor(a => a.Name, new { @class = "form-control" })
+    @Html.ValidationMessageFor(a => a.Name, "", new { @class = "xxx" })
+</div>
+    
+<div class="form-group">
+    <label>EMAIL</label>
+    @Html.TextBoxFor(a => a.Email, new { @class = "form-control" })
+    @Html.ValidationMessageFor(a => a.Email, "", new { @class = "xxx" })
+</div>
+
+<div class="form-group">
+    <label>PASSWORD</label>
+    @Html.PasswordFor(a => a.Password, new { @class = "form-control" })
+    @Html.ValidationMessageFor(a => a.Password, "", new { @class = "Color" })
+
+</div>
+
+    <button type="submit" class="btn btn-warning">SignUp</button>
+
+
+}
